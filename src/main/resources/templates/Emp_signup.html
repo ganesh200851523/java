@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EMPLOYEE SIGNUP PAGE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+   <style>
+body {
+	margin: 0;
+	padding: 0;
+	height: 100vh;
+	width: 100vw;
+	overflow: hidden;
+	background: url('/pimg/7.jpg') no-repeat center center fixed;
+	background-size: cover;
+	font-family: Arial, sans-serif;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: maroon;
+	text-align: center;
+}
+
+
+#t {
+	font-size: 22px;
+	font-weight: bold;
+	margin-bottom: 15px;
+}
+
+h1 {
+	font-size: 48px;
+	margin-bottom: 20px;
+}
+
+.btn {
+	padding: 12px 25px;
+	background: #ff6600;
+	color: white;
+	text-decoration: none;
+	border-radius: 8px;
+	font-size: 18px;
+	transition: background 0.3s ease;
+}
+
+.btn:hover {
+	background: #e65c00;
+}
+</style>
+  </head>
+  <body>
+  <div class="container">
+  <div th:if="${sp_result}"
+     th:classappend="${sp_result.contains('ALREADY THERE IN DB')} ? 'alert alert-danger alert-dismissible fade show mt-3' : 'alert alert-success alert-dismissible fade show mt-3'"
+     role="alert">
+
+    <span th:text="${sp_result}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+  <div id='t'></div> 
+    <h1>SIGNUP</h1>
+    <form th:action="@{/Emp_signup}" 
+    th:object="${emp_insert_dto}" method="post">
+			<div>
+				<lable>EMP ID:</lable>
+				<input type="text" th:field="*{emp_id}" class="form-control" /> 
+				<spanth:if="${#fields.hasErrors('emp_id')}" th:errors="*{emp_id}"
+					class="text-danger"></span>	
+			</div>
+			<div>
+				<lable>EMP NAME:</lable>
+				<input type="text" th:field="*{emp_name}" class="form-control" /> 
+				<spanth:if="${#fields.hasErrors('emp_name')}" th:errors="*{emp_name}"
+					class="text-danger"></span>	
+			</div>
+			<div>
+				<lable>EMP PHONE:</lable>
+				<input type="text" th:field="*{emp_phone}" class="form-control" /> 
+				<spanth:if="${#fields.hasErrors('emp_phone')}" th:errors="*{emp_phone}"
+					class="text-danger"></span>	
+			</div>
+			<div>
+				<lable>EMP E-MAIL:</lable>
+				<input type="text" th:field="*{emp_email}" class="form-control" /> 
+				<spanth:if="${#fields.hasErrors('emp_email')}" th:errors="*{emp_email}"
+					class="text-danger"></span>	
+			</div>
+			<div>
+				<lable>EMP PASSWORD:</lable>
+				<input type="text" th:field="*{emp_pass}" class="form-control" /> 
+				<spanth:if="${#fields.hasErrors('emp_pass')}" th:errors="*{emp_pass}"
+					class="text-danger"></span>	
+			</div>
+			<br/>
+			<div class="d-flex gap-5 justify-content-center ">
+			<button type="submit" class="btn">Insert</button>
+			 <a href="/Emp_login" class="btn">LOGIN</a>
+      <button type="reset" class="btn">Clear</button>
+       <a href="/" class="btn btn-link">Home</a>
+       </div>
+		</form>
+    </div>
+    <script>
+    function dt(){
+    	const now = new Date();
+    	const opt = {
+    			weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+    	}
+    	document.getElementById('t').innerText = 
+    		now.toLocaleString('en-IN',opt);   
+    }
+    setInterval(dt, 1000);
+    dt(); 
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

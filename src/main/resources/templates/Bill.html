@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BILL PAGE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  
+  <style>
+     body {
+         background-image: url("/pimg/2.jpg");
+         background-size: cover;
+         background-position: center;
+         margin: 0;
+         font-family: Arial, sans-serif;
+         color: black;
+         min-height: 100vh; /* ensure full height */
+         overflow-y: auto; /* allow scroll only if absolutely needed */
+     }
+ </style>
+  </head>
+  <body>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">BILL PAGE</a>
+    
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link active" th:href="@{/User_dash}">BACK</a>
+        </li>
+        
+       
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          
+          <a class="btn btn-outline-light" th:href="@{/clogout}"
+          onclick="return confirm('Are you sure you want to logout?');">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container my-5">
+<div th:if="${res}"
+     th:classappend="${res.contains('No')} ? 'alert alert-danger alert-dismissible fade show mt-3' : 'alert alert-success alert-dismissible fade show mt-3'"
+     role="alert">
+    <strong>Result:</strong> <span th:text="${res}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+  <div class="row align-items-center">
+  <h3>Welcome, <span th:text="${u_name}"></span> </h3>
+  <div class="col-md-6">
+  <h3 class="mt-5 text-center">Parts List</h3>
+<table class="table table-bordered table-striped mt-3">
+  <thead class="table-dark">
+    <tr>
+      <th>PID</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Image</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+      <tbody>
+    <tr th:each="p : ${parts}">
+      <td th:text="${p.part_id}"></td>
+      <td th:text="${p.part_name}"></td>
+      <td th:text="${p.part_price}"></td>
+      <td th:text="${p.part_stock}"></td>
+      <td>
+        <img th:if="${p.part_image != null}"
+             th:src="@{'/simg/' + ${p.part_image}}"
+             style="max-width:100px; max-height:80px;">
+        <span th:if="${p.part_image == null}">No Image</span>
+      </td>
+     <td>
+  <button type="button" class="btn btn-sm btn-primary"
+    th:attr="data-id=${p.part_id}, data-name=${p.part_name}, data-price=${p.part_price}"
+    onclick="selectPart(this)">
+    Select
+  </button>
+</td>
+    </tr>
+  </tbody>
+  </table>
+  </div>
+  <div class="col-md-6">
+     <h3 class="mb-4">Customer Details</h3>
+     <div class="mb-3">
+          <label >Customer ID</label>
+          <input type="text"  name="u_id" 
+                 class="form-control" th:value="${u_id}" readonly>
+        </div>
+        
+        <div class="mb-3">
+          <label >Customer Name</label>
+          <input type="text"  name="u_name" 
+                 class="form-control" th:value="${u_name}" readonly>
+        </div>
+
+        <div class="mb-3">
+          <label >Customer Cell</label>
+          <input type="text"  name="u_phone" 
+                 class="form-control" th:value="${u_phone}" readonly>
+        </div>
+        
+        <hr>
+			<h3 class="mb-4">Part Details</h3>
+		<form th:action="@{/bill_insert}" method="post">
+		
+		 <div class="mb-3">
+      <label>Part ID</label>
+      <input type="text" id="part_id" name="part_id" class="form-control" readonly>
+    </div>
+
+    <div class="mb-3">
+      <label>Part Name</label>
+      <input type="text" id="part_name" name="part_name" class="form-control" readonly>
+    </div>
+
+    <div class="mb-3">
+      <label >Part Price</label>
+      <input type="text" id="part_price" name="part_price" class="form-control" readonly>
+    </div>
+    
+    <div class="mb-3">
+    <label>Quantity</label>
+    <input type="number" id="qty" name="qty" class="form-control" min="1" value="1">
+  </div>
+
+  <div class="mb-3">
+    <label >Total</label>
+    <input type="text" id="total" name="total" class="form-control" readonly>
+  </div>
+		
+		<hr>
+		<div class="mb-3">
+  <label>Grand Total</label>
+  <input type="text" id="grandTotal" name="grandTotal"
+         class="form-control" th:value="${grandTotal}" readonly>
+</div>
+	<hr>
+	 <h3 class="mb-4">PART PURCHASED</h3>
+  <table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>SI.No</th>
+            <th>Part Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="part : ${purchasedParts}">
+            <td th:text="${part.part_id}"></td>  
+            <td th:text="${part.part_name}"></td>
+            <td th:text="${part.part_price}"></td>
+            <td th:text="${part.part_stock}"></td>
+            <td th:text="${part.part_image}"></td>
+        </tr>
+    </tbody>
+</table>
+  	
+		 <input type="hidden" name="u_id" th:value="${u_id}">
+		<button type="submit" class="btn btn-primary">Add</button>
+		</form>
+     </div>
+  </div>
+</div>
+<script>
+function selectPart(btn) {
+    document.getElementById("part_id").value = btn.getAttribute("data-id");
+    document.getElementById("part_name").value = btn.getAttribute("data-name");
+    document.getElementById("part_price").value = btn.getAttribute("data-price");
+  }
+  
+const qtyInput = document.getElementById("qty");
+const priceInput = document.getElementById("part_price");
+const totalInput = document.getElementById("total");
+
+function calculateTotal() {
+    const price = parseFloat(priceInput.value) || 0;
+    const qty = parseInt(qtyInput.value) || 0;
+    totalInput.value = price * qty;
+  }
+  
+qtyInput.addEventListener("input", calculateTotal);
+
+priceInput.addEventListener("input", calculateTotal);
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

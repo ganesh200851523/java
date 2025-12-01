@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ALL EMPLOYEE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+     body {
+         background-image: url("/pimg/3.jpg");
+         background-size: cover;
+         background-position: center;
+         margin: 0;
+         font-family: Arial, sans-serif;
+         color: black;
+         min-height: 100vh; /* ensure full height */
+         overflow-y: auto; /* allow scroll only if absolutely needed */
+     }
+
+     .content {
+         background-color: rgba(255, 255, 255, 0.7);
+         padding: 40px;
+         border-radius: 10px;
+         text-align: center;
+         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+         margin: 60px auto;
+         max-width: 600px;
+     }
+
+     footer {
+         margin-top: 40px; /* space above footer */
+         width: 100%;
+         height: 50px;
+         background-color: fuchsia;
+         color: white;
+         text-align: center;
+         line-height: 50px;
+     }
+
+     img {
+         width: 200px;
+         margin-top: 20px;
+     }
+
+ </style>
+  </head>
+  <body>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/Emp_all">Kaashi Cars</a>
+
+    <div class="collapse navbar-collapse">
+    <ul class="navbar-nav me-auto">
+       
+      <ul class="navbar-nav">
+        <li class="nav-item">
+       
+          <a class="btn btn-outline-light" th:href="@{/Emp_dash}">BACK</a>
+           <span id="t"></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container text-center">
+    
+    <h1>ALL EMPLOYEE</h1>
+    
+    <table class="table table-bordered table-striped" 
+th:if="${allUsers != null}">
+
+<thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Password</th>
+        <th>Role</th>
+        <th>DateTime</th>
+    </tr>
+    </thead>
+<tbody>
+<tr th:each="user : ${allUsers}"
+th:data-uid="${user.emp_id}"
+    th:data-uname="${user.emp_name}"
+    th:data-ucell="${user.emp_phone}"
+    th:data-uemail="${user.emp_email}"
+    th:data-upass="${user.emp_pass}"
+    th:data-urole="${user.emp_role}"
+    th:data-idt="${user.idt}"
+    onclick="fillForm(this)"
+    style="cursor:pointer;">
+<td th:text="${user.emp_id}"></td>
+    <td th:text="${user.emp_name}"></td>
+    <td th:text="${user.emp_phone}"></td>
+    <td th:text="${user.emp_email}"></td>
+    <td th:text="${user.emp_pass}"></td>
+    <td th:text="${user.emp_role}"></td>
+    <td th:text="${user.idt}"></td>
+</tr>
+</tbody>
+</table>
+    
+    <div class="row g-3 mt-4">
+    <div class="col-md-4">
+        <label>User ID</label>
+        <input type="text" id="uid" class="form-control" readonly />
+    </div>
+    <div class="col-md-4">
+        <label>Name</label>
+        <input type="text" id="uname" class="form-control"/>
+    </div>
+    <div class="col-md-4">
+        <label>Cell</label>
+        <input type="text" id="ucell" class="form-control"/>
+    </div>
+    <div class="col-md-4">
+        <label>Email</label>
+        <input type="text" id="uemail" class="form-control"/>
+    </div>
+    <div class="col-md-4">
+        <label>Password</label>
+        <input type="text" id="upass" class="form-control"/>
+    </div>
+    <div class="col-md-4">
+        <label>Role</label>
+        <input type="text" id="urole" class="form-control" readonly/>
+    </div>
+    <div class="col-md-4">
+        <label>DateTime</label>
+        <input type="text" id="idt" class="form-control" readonly/>
+    </div>
+</div>
+    
+	</div>
+ <footer>
+        &copy; 2025 Kaashi Cars | Designed by You
+    </footer>
+    <script>
+    
+    function fillForm(row) {
+        document.getElementById("uid").value = row.getAttribute("data-uid");
+        document.getElementById("uname").value = row.getAttribute("data-uname");
+        document.getElementById("ucell").value = row.getAttribute("data-ucell");
+        document.getElementById("uemail").value = row.getAttribute("data-uemail");
+        document.getElementById("upass").value = row.getAttribute("data-upass");
+        document.getElementById("urole").value = row.getAttribute("data-urole");
+        document.getElementById("idt").value = row.getAttribute("data-idt");
+    }
+    
+    function dt(){
+    	const now = new Date();
+    	const opt = {
+    			weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+    	}
+    	document.getElementById('t').innerText = 
+    		now.toLocaleString('en-IN',opt);   
+    }
+    setInterval(dt, 1000);
+    dt(); 
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

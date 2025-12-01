@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EMP RESET PAGE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+     body {
+         background-image: url("/pimg/3.jpg");
+         background-size: cover;
+         background-position: center;
+         margin: 0;
+         font-family: Arial, sans-serif;
+         color: black;
+         min-height: 100vh; /* ensure full height */
+         overflow-y: auto; /* allow scroll only if absolutely needed */
+     }
+
+     .content {
+         background-color: rgba(255, 255, 255, 0.7);
+         padding: 40px;
+         border-radius: 10px;
+         text-align: center;
+         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+         margin: 60px auto;
+         max-width: 600px;
+     }
+
+     footer {
+         margin-top: 40px; /* space above footer */
+         width: 100%;
+         height: 50px;
+         background-color: fuchsia;
+         color: white;
+         text-align: center;
+         line-height: 50px;
+     }
+
+     img {
+         width: 200px;
+         margin-top: 20px;
+     }
+
+ </style>
+  </head>
+  <body>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/Emp_reset">Kaashi Cars</a>
+
+    <div class="collapse navbar-collapse">
+    <ul class="navbar-nav me-auto">
+   
+      </ul>  
+      <ul class="navbar-nav">
+        <li class="nav-item">
+       
+          <a class="btn btn-outline-light" th:href="@{/Emp_dash}">BACK</a>
+           <span id="t"></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container text-center">
+
+<div th:if="${res}"
+     th:classappend="${res.contains('no') || res.contains('failed')} ? 
+     'alert alert-danger alert-dismissible fade show mt-3' : 
+     'alert alert-success alert-dismissible fade show mt-3'"
+     role="alert">
+
+    <span th:text="${res}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+    
+    <form th:action="@{/getUser}" th:object="${getDto}" method="post">
+    <label>Enter Employee ID:</label>
+    <input type="text" th:field="*{emp_id}" placeholder="Enter ID" 
+   class="form-control"/>
+    <span th:if="${#fields.hasErrors('emp_id')}" th:errors="*{emp_id}"
+    class="text-danger"></span>
+    <br>
+    <button type="submit">Search</button>
+</form>
+
+<hr/>
+
+<div th:if="${empData != null}">
+    <h3>Edit Employee</h3>
+    <form th:object="${editUser}">
+        <label>ID:</label>
+        <input type="text" th:field="*{emp_id}" readonly/><br/>
+
+        <label>Name:</label>
+        <input type="text" th:field="*{emp_name}"/><br/>
+
+        <label>Phone:</label>
+        <input type="text" th:field="*{emp_phone}"/><br/>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{emp_email}"/><br/>
+
+        <label>Password:</label>
+        <input type="text" th:field="*{emp_pass}"/><br/>
+
+		 <label>Role:</label>
+        <input type="text" th:field="*{emp_role}"/><br/>
+         <label>IDT:</label>
+        <input type="text" th:field="*{idt}"/>
+        
+    </form>
+</div>
+<hr>
+<table th:if="${empData != null}">
+    <thead>
+    <tr>
+        <th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Password</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="emp : ${empData}">
+        <td th:text="${emp.emp_id}"></td>
+        <td th:text="${emp.emp_name}"></td>
+        <td th:text="${emp.emp_phone}"></td>
+        <td th:text="${emp.emp_email}"></td>
+        <td th:text="${emp.emp_pass}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Edit / Delete User</h2>
+
+<div th:if="${editUser != null}">
+    <h3>Edit User</h3>
+<form th:action="@{/updateUser}" th:object="${editUser}" method="post">
+    <label>ID:</label>
+    <input type="text" th:field="*{emp_id}" 
+     class="form-control" readonly/>
+    <span th:if="${#fields.hasErrors('emp_id')}" th:errors="*{emp_id}"
+    class="text-danger"></span><br/>
+
+    <label>Name:</label>
+    <input type="text" th:field="*{emp_name}" class="form-control"/>
+    <span th:if="${#fields.hasErrors('emp_name')}" th:errors="*{emp_name}"
+    class="text-danger"></span><br/>
+
+    <label>Phone:</label>
+    <input type="text" th:field="*{emp_phone}" class="form-control"/>
+    <span th:if="${#fields.hasErrors('emp_phone')}" th:errors="*{emp_phone}"
+    class="text-danger"></span><br/>
+
+    <label>Email:</label>
+    <input type="email" th:field="*{emp_email}" class="form-control"/>
+    <span th:if="${#fields.hasErrors('emp_email')}" th:errors="*{emp_email}"
+    class="text-danger"></span><br/>
+
+    <label>Password:</label>
+    <input type="text" th:field="*{emp_pass}" class="form-control"/>
+    <span th:if="${#fields.hasErrors('emp_pass')}" th:errors="*{emp_pass}"
+    class="text-danger"></span><br/>
+
+    <button type="submit">Update</button>
+</form>
+    </div>
+
+<hr/>
+
+<div>
+    <h3>Delete User</h3>
+    <form th:action="@{/deleteUser}" th:object="${deleteDto}" 
+    method="post">
+        <label>EMP ID:</label>
+        <input type="text" th:field="*{emp_id}" 
+        placeholder="Enter User ID" class="form-control"/>
+        <span th:if="${#fields.hasErrors('emp_id')}" 
+        th:errors="*{emp_id}" class="text-danger"></span>
+        <button type="submit" 
+        onclick="return confirm('Are you sure you want to delete?');">
+        Delete</button>
+    </form>
+</div>
+	</div>
+ <footer>
+        &copy; 2025 Kaashi Cars | Designed by You
+    </footer>
+    <script>
+    function dt(){
+    	const now = new Date();
+    	const opt = {
+    			weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+    	}
+    	document.getElementById('t').innerText = 
+    		now.toLocaleString('en-IN',opt);   
+    }
+    setInterval(dt, 1000);
+    dt(); 
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

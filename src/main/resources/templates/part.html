@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PART PAGE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+   <style>
+body {
+	margin: 0;
+	padding: 0;
+	background: url('/pimg/2.jpg') no-repeat center center fixed;
+	background-size: cover;
+	font-family: Arial, sans-serif;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: maroon;
+	text-align: center;
+}
+
+</style>
+  </head>
+  <body>
+	<div class="container">
+		<h3 class="mb-4 text-center">Insert Part</h3>
+
+		<div th:if="${result}"
+			th:classappend="${result.contains('exist')} ? 'alert alert-danger alert-dismissible fade show mt-3' : 'alert alert-success alert-dismissible fade show mt-3'"
+			role="alert">
+
+			<span th:text="${result}"></span>
+			<button type="button" class="btn-close" data-bs-dismiss="alert"
+				aria-label="Close"></button>
+		</div>
+		
+		 <form th:action="@{${partDto.part_id != null} ? '/update' : '/part'}"
+          th:object="${partDto}"
+          method="post"
+          enctype="multipart/form-data"
+          class="shadow p-4 rounded bg-light">
+          
+          
+          <div class="mb-3">
+        <label class="form-label">Product ID</label>
+        <div class="input-group">
+          <input type="text" th:field="*{part_id}" class="form-control"/>
+          <button class="btn btn-secondary" formaction="/search" formmethod="post">Search</button>
+        </div>
+        <div class="text-danger" 
+        th:if="${#fields.hasErrors('part_id')}" th:errors="*{part_id}"></div>
+      </div>
+
+    
+      <div class="mb-3">
+        <label class="form-label">Admin (UID)</label>
+        <select th:field="*{emp_id}" class="form-select">
+          <option value="">-- Select Admin --</option>
+          <option th:each="admin : ${admins}" 
+          th:value="${admin.emp_id}" th:text="${admin.emp_id}"></option>
+        </select>
+        <div class="text-danger" 
+        th:if="${#fields.hasErrors('emp_id')}" th:errors="*{emp_id}"></div>
+      </div>
+          
+           <div class="mb-3">
+        <label class="form-label">Product Name</label>
+        <input type="text" th:field="*{part_name}" class="form-control"/>
+        <div class="text-danger" th:if="${#fields.hasErrors('part_name')}" 
+        th:errors="*{part_name}"></div>
+      </div>
+
+    
+      <div class="mb-3">
+        <label class="form-label">Details</label>
+        <textarea th:field="*{part_detail}" class="form-control"></textarea>
+        <div class="text-danger" th:if="${#fields.hasErrors('part_detail')}" 
+        th:errors="*{part_detail}"></div>
+      </div>
+
+		<div class="mb-3">
+        <label class="form-label">Date</label>
+        <input type="date" th:field="*{part_mdate}" class="form-control"/>
+        <div class="text-danger" th:if="${#fields.hasErrors('part_mdate')}" 
+        th:errors="*{part_mdate}"></div>
+      </div>
+     
+      <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input type="number" th:field="*{part_price}" class="form-control"/>
+        <div class="text-danger" th:if="${#fields.hasErrors('part_price')}" 
+        th:errors="*{part_price}"></div>
+      </div>
+
+      
+      <div class="mb-3">
+        <label class="form-label">Stock</label>
+        <input type="number" th:field="*{part_stock}" class="form-control"/>
+        <div class="text-danger" th:if="${#fields.hasErrors('part_stock')}" 
+        th:errors="*{part_stock}"></div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Image</label>
+        <input type="file" name="pimageFile" class="form-control"
+               accept="image/*" onchange="previewImage(event)">
+
+		<input type="hidden" th:field="*{part_image}" />
+		
+        <div th:if="${partDto.part_image != null}">
+          <p class="mt-2">Existing Image: <strong th:text="${partDto.part_image}"></strong></p>
+        </div>
+
+        <img id="preview" style="max-width:200px; display:block; margin-top:10px;"
+             th:if="${partDto.part_image != null}"
+             th:src="@{'/simg/' + ${partDto.part_image}}"/>
+      </div>
+
+   
+      <button type="submit"
+              th:text="${partDto.part_id != null} ? 'Update' : 'Insert'"
+              class="btn btn-primary w-100"></button>
+          
+          </form>
+          <hr>
+		<form th:action="@{/delete}" method="post" th:object="${partDto}">
+			<input type="hidden" th:field="*{part_id}" /> <input type="hidden"
+				th:field="*{part_image}" />
+			<button type="submit" class="btn btn-danger w-100"
+				onclick="return confirm('Are you sure you want to delete?');">Delete</button>
+
+		</form>
+		<a href="/Emp_dash" class="btn btn-warning">BACK</a>
+		<hr>
+		 <h3 class="mt-5 text-center">Parts List</h3>
+<table class="table table-bordered table-striped mt-3">
+  <thead class="table-dark">
+    <tr>
+      <th>PID</th>
+      <th>UID</th>
+      <th>Name</th>
+      <th>Details</th>
+       <th>Date</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr th:each="p : ${parts}">
+      <td th:text="${p.part_id}"></td>
+      <td th:text="${p.emp_id}"></td>
+      <td th:text="${p.part_name}"></td>
+      <td th:text="${p.part_detail}"></td>
+      <td th:text="${p.part_mdate}"></td>
+      <td th:text="${p.part_price}"></td>
+      <td th:text="${p.part_stock}"></td>
+      <td>
+        <img th:if="${p.part_image != null}"
+             th:src="@{'/simg/' + ${p.part_image}}"
+             style="max-width:100px; max-height:80px;">
+        <span th:if="${p.part_image == null}">No Image</span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    
+	</div>
+	
+	<script>
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                var output = document.getElementById('preview');
+                output.src = reader.result;
+                output.style.display = "block";
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
